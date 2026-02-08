@@ -1,0 +1,267 @@
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #2c3542;
+  -webkit-font-smoothing: antialiased;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.breadcrumb-item a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2c3542;
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+/* Hover only on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb-item a:hover {
+    background-color: rgba(44, 53, 66, 0.06);
+  }
+
+  .breadcrumb-ellipsis:hover {
+    background-color: rgba(44, 53, 66, 0.06);
+  }
+}
+
+/* Active press - scale for tactile feedback, GPU-only */
+.breadcrumb-item a:active {
+  transform: scale(0.97);
+}
+
+/* Focus visible - accessible focus ring */
+.breadcrumb-item a:focus-visible {
+  outline: 2px solid #2c3542;
+  outline-offset: 2px;
+}
+
+.breadcrumb-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2c3542;
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: opacity 150ms ease;
+}
+
+/* Arrow separator - CSS chevron */
+.breadcrumb-separator--arrow {
+  width: 12px;
+  height: 20px;
+  position: relative;
+}
+
+.breadcrumb-separator--arrow::after {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -4px;
+  margin-left: -4px;
+}
+
+.breadcrumb-separator--slash::before {
+  content: '/';
+}
+
+.breadcrumb-separator--dot::before {
+  content: '\2022';
+}
+
+/* Collapsed ellipsis button reset + styling */
+.breadcrumb-ellipsis {
+  appearance: none;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  border-radius: 4px;
+  touch-action: manipulation;
+  transition: background-color 150ms ease;
+}
+
+.breadcrumb-ellipsis span {
+  color: #2c3542;
+  opacity: 0.6;
+}
+
+.breadcrumb-ellipsis:active {
+  transform: scale(0.97);
+}
+
+.breadcrumb-ellipsis:focus-visible {
+  outline: 2px solid #2c3542;
+  outline-offset: 2px;
+}
+
+/* Active (current page) - no link styling, no pointer */
+.breadcrumb-item--active a {
+  pointer-events: none;
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* Non-active items slightly muted for hierarchy */
+.breadcrumb-item:not(.breadcrumb-item--active) a {
+  opacity: 0.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb-item:not(.breadcrumb-item--active) a:hover {
+    opacity: 1;
+  }
+}
+
+/* Icon within breadcrumb item */
+.breadcrumb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.breadcrumb-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .breadcrumb-item a,
+  .breadcrumb-separator,
+  .breadcrumb-ellipsis {
+    transition: none;
+  }
+
+  .breadcrumb-item a:active,
+  .breadcrumb-ellipsis:active {
+    transform: none;
+  }
+}
+
+/* ── Demo showcase styles ── */
+.breadcrumb-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 40px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.breadcrumb-showcase-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.breadcrumb-showcase-section h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3542;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.breadcrumb-showcase-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 48px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+}
+
+.breadcrumb-showcase-group--dark {
+  background-color: #111827;
+  box-shadow: none;
+}
+
+.breadcrumb-showcase-group--dark .breadcrumb {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.breadcrumb-showcase-group--dark .breadcrumb-separator {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.breadcrumb-showcase-group--dark .breadcrumb-item a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb-showcase-group--dark .breadcrumb-item a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .breadcrumb-showcase-group--dark .breadcrumb-ellipsis:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.breadcrumb-showcase-group--dark .breadcrumb-item a:focus-visible {
+  outline-color: rgba(255, 255, 255, 0.85);
+}
+
+.breadcrumb-showcase-group--dark .breadcrumb-ellipsis span {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.breadcrumb-showcase-group--dark .breadcrumb-ellipsis:focus-visible {
+  outline-color: rgba(255, 255, 255, 0.85);
+}
+
+.breadcrumb-showcase-divider {
+  height: 1px;
+  background-color: #e5e7eb;
+  border: none;
+  margin: 8px 0;
+}
+
+@media only screen and (min-device-pixel-ratio: 2),
+  only screen and (min-resolution: 192dpi) {
+  .breadcrumb-showcase-divider {
+    height: 0.5px;
+  }
+}
+
+.breadcrumb-showcase-group--dark .breadcrumb-showcase-divider {
+  background-color: rgba(255, 255, 255, 0.1);
+}
